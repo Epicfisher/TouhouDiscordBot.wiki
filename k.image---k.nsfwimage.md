@@ -27,12 +27,12 @@ In the case of the above name `Reimu Hakurei`, a test in run on the name as a wh
 
 Once the routine tests one of these alternatives against the API and concludes this is the valid name from the amount of results it gets, it will then continue to lookup any other names given, and finally post the final image URL (plus source, if it exists) with the user's requested character Custom tags.
 
-For getting images of one and only one specific character, the additional tag `solo` also works quite nicely in ensuring only an image URL containing just this character is returned. An example command for Reimu would look something like `k.image reimu solo`. Otherwise, any image containing Reimu is returned, which may not be desired.
+For getting images of one and only one specific character, the additional tag `solo` also works quite nicely in ensuring only an image URL containing just this character is returned. An example command for Reimu would look something like `k.image reimu solo`. Otherwise, any image containing Reimu is returned, which may not be desired, potentially returning an image where Reimu is only a tiny speck among an image where every single other Touhou character is featured.
 
 The same usage as above applies to the `k.nsfwimage` command, except this image will be marked with the `rating:explicit` tag instead of the `rating:safe` tag.
 
 ## Advanced Usage
 
-Name lookups can be manually escaped by the use of a custom prefix and suffix extension on the tag. Adding `$` characters to the end and beginning of a tag tells the routine not to interpret the name as a potential character, preventing errors where some characters could have a common word within their name. These symbols are stripped before the tag is used. For example, if you wanted to literally search for `reimu` instead of her full name of `Reimu Hakurei` (which, mind you, is pointless due to the latter being the correct tag), you can indicate this to the routine by executing a command that looks like `k.image $reimu$`. This will end up searching for an image containing tags `touhou`, `rating:safe` and `reimu`.
+Name lookups can be manually escaped by the use of a custom prefix and suffix extension on the tag. Adding `$` characters to the end and beginning of a tag tells the routine not to interpret the tag as a potential character, preventing errors where some characters could have a common word within their name. These symbols are stripped before the tag is used. For example, if you wanted to literally search for `reimu` instead of her full name of `Hakurei Reimu` (which, mind you, is pointless due to the latter being the correct tag), you can indicate this to the routine by executing a command that looks like `k.image $reimu$`. This will end up searching for an image containing tags `touhou`, `rating:safe` and `reimu`.
 
 These 'escaped' names also work flawlessly in unison with un-escaped names and ordinary tags in the same command.
