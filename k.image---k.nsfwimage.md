@@ -23,7 +23,7 @@ Touhou Characters can also be requested as custom tags. Name lookup routines are
 * Swapping the First and Last name (Common in Japan. Not all characters need this however. See Alice Margatroid)
 * Adding `_(touhou)` to the end (See Junko)
 
-In the case of the above name `Reimu Hakurei`, a test in run on the name as a whole against the API which concludes that this is the incorrect tag, indicated by the lack of results. The routine then swaps the first and last names before testing again, where it will then find `Hakurei Reimu` is in fact the correct tag. Should this fail, `_(touhou)` is also appended onto the end of the string, as some characters (see Junko) require this in order to become a valid tag.
+In the case of the above name `Reimu Hakurei`, a test is run on the name as a whole against the API which concludes that this is the incorrect tag, indicated by the lack of results. The routine then swaps the first and last names before testing again, where it will then find `Hakurei Reimu` is in fact the correct tag. Should this fail, `_(touhou)` is also appended onto the end of the string, as some characters (see Junko) require this in order to become a valid tag.
 
 Once the routine tests one of these alternatives against the API and concludes this is the valid name from the amount of results it gets, it will then continue to lookup any other names given, and finally post the final image URL (plus source, if it exists) with the user's requested character Custom tags.
 
